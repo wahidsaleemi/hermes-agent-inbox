@@ -13,6 +13,8 @@
 
 - **Fix: cards read the theme instead of a dark literal on the surface.** Plugin panes do not receive `--card` from the Desktop (only the chat preview frame does), so the card surface also sat on its hard-coded dark fallback even with the text fixed — dark-gray text on a near-black card. The card surface now chains through `--background` (which panes *do* receive) before the dark literal: light mode gets a near-white card with the same subtle accent tint; dark mode is pixel-identical.
 
+- **The harness can now test light mode: `?theme=light`.** It injects what the Desktop actually gives a pane (`--foreground`, `--muted-foreground`, `--border`, `--accent`, `--card`, `--background`) and deliberately not the `--ui-*` names, so the page has to derive its own colours the way it does in the app. The harness previously hard-wired the dark Nous values, which is why a pane that ignored the theme still looked correct here. Measured card-title contrast in this mode: `1.04:1` before the fix, `13.9:1` after. Dark mode is unchanged (`14.3:1` → `14.5:1`, same rendering).
+
 
 ## 0.6.0 — 2026-10-17
 - **Backend ships with the plugin.** `dashboard/plugin_api.py` gives the Desktop page its own REST namespace (`/list`, `/stamp`, `/done`, `/snooze`, `/set`, `/run-cron`). The page uses it first and falls back to `hermes inbox --json` only when it isn't mounted. Nothing has to be written by hand.

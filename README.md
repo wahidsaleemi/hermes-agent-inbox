@@ -140,6 +140,7 @@ The page harness is `harness/index.html`, using a mock of `@hermes/plugin-sdk`.
 
 - **Demo:** `python3 harness/serve.py` serves it at http://127.0.0.1:4733/, which opens the demo with sample data. It's safe to show or record.
 - **Your own data:** use `/live` instead, after `hermes inbox --json > harness/live.json`.
+- **Light theme:** append `?theme=light` (e.g. http://127.0.0.1:4733/harness/index.html?data=demo&theme=light). It injects the variables the Desktop actually gives a pane — `--foreground`, `--muted-foreground`, `--border`, `--card`, `--background` and the light `--ui-accent`/`--ui-red`… palette — and deliberately **not** `--ui-text-*`, `--ui-stroke-*` or `--ui-bg-*`. The pane therefore has to derive its colours from what the Desktop provides, which is what makes this mode able to catch light-mode regressions. Defining those aliases in the light block would mask them; don't.
 
 ## License
 

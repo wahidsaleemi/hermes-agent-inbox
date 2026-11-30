@@ -8,7 +8,21 @@ body{margin:0;background:#0d1117;color:#e6edf3;font-family:system-ui,sans-serif}
 .app{display:flex;height:100vh}.side{width:200px;background:#010409;border-right:1px solid #21262d;padding:14px 10px;font-size:13px;color:#b1bac4}
 .side div{padding:6px 10px;border-radius:6px}.side .on{background:#161b22;color:#fff}#root{flex:1;min-width:0}
 .bar{position:fixed;bottom:0;left:0;right:0;height:24px;background:#010409;border-top:1px solid #21262d;display:flex;justify-content:flex-end;align-items:center;padding-right:10px}
-</style></head><body>
+/* ?theme=light — what the Desktop actually injects into a pane: --foreground, --muted-foreground,
+   --border, --accent, --card, --background, and NO --ui-* names. This is the configuration in which
+   the pane's colours are readable only if it derives them from those variables; keep it that way,
+   or the light-mode regression becomes untestable again. */
+:root.light{--ui-accent:#0969da;--ui-red:#cf222e;--ui-yellow:#9a6700;--ui-green:#1a7f37;--ui-cyan:#1b7c83;--ui-purple:#8250df;--ui-orange:#bc4c00;
+--foreground:#1f2328;--muted-foreground:#59636e;--border:#d1d9e0;--card:#ffffff;--background:#f6f8fa}
+/* Deliberately NOT setting --ui-text-*, --ui-stroke-* or --ui-bg-* here: the Desktop does not inject
+   them, so the pane must derive its colours from the variables above. Defining them would mask the
+   very regression this mode exists to catch. */
+html.light body{background:var(--background);color:var(--foreground)}
+html.light .side{background:#f6f8fa;border-right:1px solid var(--border);color:#59636e}
+html.light .side .on{background:#eaeef2;color:#1f2328}
+html.light .bar{background:#f6f8fa;border-top:1px solid var(--border)}
+</style>
+<script>if(new URLSearchParams(location.search).get('theme')==='light')document.documentElement.classList.add('light')</script></head><body>
 <div class="app"><div class="side"><div>Sessions</div><div>Skills</div><div>Activity</div><div class="on">▣ Inbox</div><div>♥ Vitals</div><div>⚿ Key Doctor</div><div>Settings</div></div><div id="root"></div></div>
 <div class="bar" id="chip"></div>
 <script type="module">
